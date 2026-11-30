@@ -475,6 +475,13 @@ footer{background:var(--deep);border-top:1px solid var(--line);font-size:12.5px;
 .sc .th:after{content:"Foto enviada";position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:10px;font-weight:600;text-align:center;padding:14px 4px 5px}
 .sc p{font-size:13px;color:var(--mute);line-height:1.4;text-align:center}.sc p b{display:block;color:#fff;font-size:15px;font-weight:600}
 @media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr);gap:16px}.sc .th{left:10px;bottom:10px;border-radius:9px}.sc .tag{top:10px;left:10px;font-size:10.5px;padding:5px 10px}}
+
+/* titulos sem palavra sozinha */
+h2.t,.hero h1,.final h2,.st h3{text-wrap:balance}
+p.lead,.vt,.sc p{text-wrap:pretty}
+.head h2.t{max-width:none}
+.head p.lead{max-width:780px;text-wrap:balance}
+.hero h1{max-width:15ch}
 /* foco visivel */
 a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media(max-width:600px){h2.t{max-width:none}.hero h1{max-width:none}.sec{padding:76px 0}.head{margin-bottom:30px}.hstats>div{padding-right:18px;margin-right:18px}}
@@ -491,7 +498,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
   <div class="wrap grid">
     <div>
       <span class="kick">Portfólio 2026</span>
-      <h1>Conteúdo que faz seu negócio <span class="y">ser lembrado.</span></h1>
+      <h1>Conteúdo que faz seu negócio <span class="y">ser&nbsp;lembrado.</span></h1>
       <p class="lead">Artes, carrosséis, perfis e vídeos criados pela Modernize para negócios de todo o Brasil. Veja o que a gente entrega todo mês.</p>
       <div class="cta">
         <a class="btn p" href="#posts">Ver o portfólio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -543,7 +550,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
 
 <section class="sec studio" id="estudio">
   <div class="wrap">
-    <div class="head rv"><div><span class="kick">Do celular ao estúdio</span><h2 class="t">Você manda a foto. <span class="y">A gente entrega o estúdio.</span></h2><p class="lead">Com algumas fotos simples, tiradas no celular, a gente cria imagens de estúdio fiéis a você ou ao seu produto: o mesmo rosto, o mesmo rótulo, a mesma peça. Toque na foto para ver a original.</p></div></div>
+    <div class="head rv"><div><span class="kick">Do celular ao estúdio</span><h2 class="t">Você manda a foto.<br><span class="y">A gente entrega o&nbsp;estúdio.</span></h2><p class="lead">Com algumas fotos simples, tiradas no celular, a gente cria imagens de estúdio fiéis a você ou ao seu produto: o mesmo rosto, o mesmo rótulo, a mesma peça. Toque na foto para ver a original.</p></div></div>
     <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
@@ -572,7 +579,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
 
 <section class="sec" id="perfis" style="background:radial-gradient(100% 80% at 20% 0%,#0A3E94 0%,#021B4F 45%,#010F2E 90%)">
   <div class="wrap">
-    <div class="head rv"><div><h2 class="t">O feed inteiro <span class="y">combinando.</span></h2><p class="lead">Quando o cliente chega no perfil, a primeira impressão é de um negócio sério. Veja como ficam os feeds que a gente cuida.</p></div></div>
+    <div class="head rv"><div><h2 class="t">O feed <span class="y">inteiro&nbsp;combinando.</span></h2><p class="lead">Quando o cliente chega no perfil, a primeira impressão é de um negócio sério. Veja como ficam os feeds que a gente cuida.</p></div></div>
     <div class="pgrid" id="pgrid"></div>
   </div>
 </section>
