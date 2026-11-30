@@ -657,7 +657,8 @@ addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e
 /* gallery */
 let cat='all',shown=24,cur=ALL;
 function chips(){const cs=[['all','Todos'],...D.cats];$('#chips').innerHTML=cs.map(([k,n])=>`<button class="chip ${k===cat?'on':''}" data-k="${k}">${n}</button>`).join('')}
-function grid(){cur=cat==='all'?ALL:ALL.filter(a=>CL[a.c].cat===cat);$('#ag').innerHTML=cur.slice(0,shown).map((a,i)=>{const c=CL[a.c];return `<button class="art" data-i="${i}" aria-label="Ampliar arte de ${esc(c.name)}"><img src="${T(a.f)}" alt="${esc(a.title)}" loading="lazy" decoding="async"><div class="cap"><b>${esc(c.name)}</b><span>${c.ig?'@'+esc(c.ig):esc(catName[c.cat])}</span></div></button>`}).join('');$('#more').parentElement.style.display=shown>=cur.length?'none':'flex'}
+function grid(){cur=cat==='all'?ALL:ALL.filter(a=>CL[a.c].cat===cat);const cols=getComputedStyle($('#ag')).gridTemplateColumns.split(' ').filter(Boolean).length||1;const nShow=Math.min(cur.length,Math.ceil(shown/cols)*cols);$('#ag').innerHTML=cur.slice(0,nShow).map((a,i)=>{const c=CL[a.c];return `<button class="art" data-i="${i}" aria-label="Ampliar arte de ${esc(c.name)}"><img src="${T(a.f)}" alt="${esc(a.title)}" loading="lazy" decoding="async"><div class="cap"><b>${esc(c.name)}</b><span>${c.ig?'@'+esc(c.ig):esc(catName[c.cat])}</span></div></button>`}).join('');$('#more').parentElement.style.display=nShow>=cur.length?'none':'flex'}
+let _agc=0;addEventListener('resize',()=>{const c=getComputedStyle($('#ag')).gridTemplateColumns.split(' ').length;if(c!==_agc){_agc=c;grid()}});
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;shown=24;chips();grid()};
 $('#ag').onclick=e=>{const b=e.target.closest('.art');if(b)openLB(cur,+b.dataset.i)};
 $('#more').onclick=()=>{shown+=24;grid()};
