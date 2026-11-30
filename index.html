@@ -404,6 +404,59 @@ footer{background:var(--deep);border-top:1px solid var(--line);font-size:12.5px;
 /* perfis: mesma altura */
 .ph h4,.ph .bio{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .bio{line-height:1.45}
 .phone .gr{grid-template-rows:repeat(3,auto)}
+
+/* ===== ajustes desktop 30/11 ===== */
+.sec{padding:clamp(56px,6.5vw,100px) 0}
+.head{justify-content:center;text-align:center;margin-bottom:40px}
+.head>div{display:flex;flex-direction:column;align-items:center}
+.head h2.t{margin-left:auto;margin-right:auto;max-width:20ch}
+.head p.lead{margin-left:auto;margin-right:auto}
+.head .kick{justify-content:center}
+#chips,#vchips{justify-content:safe center}
+.cloud{justify-content:center}
+.more{margin-top:40px}
+.vids{background:radial-gradient(70% 60% at 50% 0%,rgba(10,62,148,.35),transparent 65%),var(--deep)}
+/* rosto: tudo centralizado */
+.faces .g{display:block}
+.faces ul{grid-template-columns:repeat(3,1fr);gap:0 36px;margin:0 0 48px;border-top:0}
+.faces li{border-bottom:0;border-top:1px solid var(--line);padding:22px 0 0}
+.fm{grid-template-columns:repeat(5,1fr);gap:18px}
+.fm .fi:nth-child(3n+2){transform:none}
+.fm .fi:nth-child(5n+2),.fm .fi:nth-child(5n+4){transform:translateY(34px)}
+.fm{padding-bottom:34px}
+@media(max-width:900px){.faces ul{grid-template-columns:1fr;gap:0}.faces li{padding:18px 0}.fm{grid-template-columns:repeat(3,1fr)}.fm .fi:nth-child(5n+2),.fm .fi:nth-child(5n+4){transform:none}.fm .fi:nth-child(3n+2){transform:translateY(22px)}}
+/* setas */
+.rwrap{position:relative}
+.rn{position:absolute;top:calc(50% - 44px);z-index:6;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:opacity .3s,transform .4s var(--ease);cursor:pointer;border:0}
+.rn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rn.l{left:-26px}.rn.r{right:-26px}
+.rn:hover{transform:scale(1.08);background:var(--yellow)}
+.rn:disabled{opacity:0;pointer-events:none}
+@media(max-width:600px){.rn{display:none}}
+/* perfil igual ao Instagram */
+.phone .ut{display:flex;align-items:center;gap:10px;padding:2px 16px 8px;font-size:14px}
+.phone .ut b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone .ut .bk{font-size:26px;line-height:.6;font-weight:300}.phone .ut .mn{font-weight:800;letter-spacing:2px}
+.ph .nums{gap:6px;font-size:12px;color:#262626}
+.ph .nums>div{flex:1;line-height:1.25}
+.ph .nums b{font-size:15.5px;font-weight:700}
+.ph .bio .ct{color:#737373}
+.ph .fb .ad{flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.ph .fb .ad svg{width:16px;height:16px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round}
+.phone .hl{gap:12px;padding:12px 14px 10px;overflow:hidden}
+.phone .hl span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#262626;flex:none;width:54px;white-space:nowrap}
+.phone .hl i{width:54px;height:54px;border:1.5px solid #dbdbdb;box-shadow:inset 0 0 0 2.5px #fff}
+.phone .tabs{display:flex;border-top:1px solid #efefef}
+.phone .tabs span{flex:1;display:flex;justify-content:center;padding:9px 0;color:#8e8e8e;border-bottom:1px solid transparent}
+.phone .tabs span.on{color:#111;border-bottom-color:#111}
+.phone .tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.phone .gr{border-top:0}
+/* final sem vazio */
+.final{padding:clamp(56px,6vw,90px) 0 0}
+.final .rb{height:440px}
+.final .rb img.m{height:500px;bottom:-40px}
+@media(max-width:900px){.final .rb{height:320px}.final .rb img.m{height:380px}}
+@media(max-width:600px){.sec{padding:60px 0}.head{margin-bottom:28px}.final{padding-top:60px}}
 /* foco visivel */
 a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media(max-width:600px){h2.t{max-width:none}.hero h1{max-width:none}.sec{padding:76px 0}.head{margin-bottom:30px}.hstats>div{padding-right:18px;margin-right:18px}}
@@ -413,7 +466,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
 <body>
 <nav id="nav"><div class="wrap in">
   <a href="#topo" aria-label="Modernize Digital"><img src="assets/logo.png" alt="Modernize Digital"></a>
-  <div class="links"><a href="#posts">Posts</a><a href="#instagram">Instagram</a><a href="#carrosseis">Carrosséis</a><a href="#rosto">Imagem fiel</a><a href="#produtos">Produtos</a><a href="#perfis">Perfis</a><a href="#videos">Vídeos</a></div>
+  <div class="links"><a href="#instagram">Posts</a><a href="#rosto">Imagens</a><a href="#carrosseis">Carrosséis</a><a href="#videos">Vídeos</a><a href="#produtos">Produtos</a><a href="#perfis">Perfis</a></div>
 </div></nav>
 
 <header class="hero" id="topo">
@@ -426,7 +479,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
         <a class="btn p" href="#posts">Ver o portfólio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
         <a class="btn g" href="#videos">Ver vídeos</a>
       </div>
-      <div class="hstats"><div><b>+350</b><span>clientes ativos</span></div><div><b>+50</b><span>segmentos atendidos</span></div><div><b>+1000</b><span>empresas atendidas</span></div></div>
+      <div class="hstats"><div><b>+350</b><span>clientes ativos</span></div><div><b>+100</b><span>segmentos atendidos</span></div><div><b>+1000</b><span>empresas atendidas</span></div></div>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="cols" id="hcols"></div>
@@ -447,11 +500,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
   </div>
 </section>
 
-
 <section class="sec igs" id="instagram">
   <div class="wrap">
-    <div class="head rv"><div><span class="kick">Prévia no Instagram</span><h2 class="t">Do jeito que o cliente <span class="y">vê no celular.</span></h2><p class="lead">Arte, legenda e carrossel já no formato do feed. É assim que o seu perfil aparece para quem chega nele.</p></div></div>
+    <div class="head rv"><div><h2 class="t">Do jeito que o cliente <span class="y">vê no celular.</span></h2><p class="lead">Arte, legenda e carrossel já no formato do feed. É assim que o seu perfil aparece para quem chega nele.</p></div></div>
     <div class="igr" id="igr"></div>
+  </div>
+</section>
+
+<section class="sec faces" id="rosto">
+  <div class="wrap g">
+    <div class="rv">
+      <div class="head"><div><span class="kick">Imagens realistas</span>
+      <h2 class="t">Fiel a você. <span class="y">Fiel ao seu produto.</span></h2>
+      <p class="lead">A gente cria os posts com a imagem real do que você vende: a sua pessoa ou o seu produto, muito realistas, em cenários e formatos diferentes.</p></div></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span><b>Você, do jeito que é.</b> Rosto e identidade preservados: a pessoa se reconhece em cada imagem.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span><b>Seu produto, fiel ao original.</b> Cor, forma e detalhes do que você vende, sem imagem genérica de banco.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span><b>Sem ensaio toda vez.</b> Visual profissional em vários formatos, do retrato ao post de feed e à capa de carrossel.</span></li>
+      </ul>
+    </div>
+    <div class="fm rv" id="fm"></div>
   </div>
 </section>
 
@@ -462,20 +530,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
   </div>
 </section>
 
-
-<section class="sec faces" id="rosto">
-  <div class="wrap g">
-    <div class="rv">
-      <span class="kick">Imagens realistas</span>
-      <h2 class="t">Fiel a você. <span class="y">Fiel ao seu produto.</span></h2>
-      <p class="lead">A gente cria os posts com a imagem real do que você vende: a sua pessoa ou o seu produto, muito realistas, em cenários e formatos diferentes.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span><b>Você, do jeito que é.</b> Rosto e identidade preservados: a pessoa se reconhece em cada imagem.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span><b>Seu produto, fiel ao original.</b> Cor, forma e detalhes do que você vende, sem imagem genérica de banco.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span><b>Sem ensaio toda vez.</b> Visual profissional em vários formatos, do retrato ao post de feed e à capa de carrossel.</span></li>
-      </ul>
-    </div>
-    <div class="fm rv" id="fm"></div>
+<section class="sec vids" id="videos">
+  <div class="wrap">
+    <div class="head rv"><div><h2 class="t">Vídeo editado para <span class="y">prender até o fim.</span></h2><p class="lead">Legendas, cortes, ritmo e identidade. Seja o cliente falando para a câmera ou só filmando o negócio, a gente edita.</p></div></div>
+    <div class="chips" id="vchips"></div>
+    <div class="vrail" id="vrail"></div>
   </div>
 </section>
 
@@ -493,18 +552,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
   </div>
 </section>
 
-<section class="sec light" id="videos">
-  <div class="wrap">
-    <div class="head rv"><div><h2 class="t">Vídeo editado para <span style="color:var(--royal)">prender até o fim.</span></h2><p class="lead">Legendas, cortes, ritmo e identidade. Seja o cliente falando para a câmera ou só filmando o negócio, a gente edita.</p></div></div>
-    <div class="chips" id="vchips"></div>
-    <div class="vrail" id="vrail"></div>
-  </div>
-</section>
-
 <section class="sec" id="numeros">
   <div class="wrap">
     <div class="head rv"><div><h2 class="t">De pizzaria a <span class="y">escritório de advocacia.</span></h2><p class="lead">Cada segmento tem a sua linguagem. A gente aprende o seu negócio e traduz para as redes.</p></div></div>
-    <div class="nums3 rv"><div class="n"><b>+350</b><span>clientes ativos</span></div><div class="n"><b>+50</b><span>segmentos atendidos</span></div><div class="n"><b>24</b><span>negócios reais neste portfólio</span></div><div class="n"><b>1 dia</b><span>útil para as alterações</span></div></div>
+    <div class="nums3 rv"><div class="n"><b>+350</b><span>clientes ativos</span></div><div class="n"><b>+100</b><span>segmentos atendidos</span></div><div class="n"><b>+1000</b><span>empresas atendidas</span></div><div class="n"><b>5</b><span>regiões do Brasil, do Norte ao Sul</span></div></div>
     <div class="cloud" id="cloud"></div>
   </div>
 </section>
@@ -587,9 +638,13 @@ chips();grid();
   cc.querySelector('.cv').onclick=()=>openLB(a.f.map(f=>({c:a.c,f,title:a.title})),n);
   let x=null;const cv=cc.querySelector('.cv');cv.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});cv.addEventListener('touchend',e=>{if(x==null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40){go(d<0?n+1:n-1)}x=null})})})();
 /* profiles */
-(function(){const ps=D.clients.filter(c=>c.ig&&LG.has(c.id)&&c.items.length>=12).slice(0,14);
+(function(){const ps=D.clients.filter(c=>c.ig&&LG.has(c.id)&&c.items.length>=12&&c.id!=='escolaandreluiz').slice(0,9);
+ const H=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h};const fmt=n=>n>=10000?(n/1000).toFixed(1).replace('.',',').replace(',0','')+' mil':n.toLocaleString('pt-BR');
+ const IC={g:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',r:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M9 3l3 5M14 3l3 5M10 11v6l5-3z"/></svg>',t:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-2.6 3-4 5.5-4s4.5 1.4 5.5 4"/></svg>',p:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M19 8v6M16 11h6"/></svg>'};
+ const HLN=['Novidades','Clientes','Dicas','Bastidores','Sobre'];
  $('#pgrid').innerHTML=ps.map(c=>{const cov=c.items.map(i=>i.f[0]);const nn=12;const imgs=cov.slice(0,nn);const ini=c.name.replace(/[^A-Za-zÀ-ú ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  return `<div class="phone"><div class="scr"><div class="notch"><i></i></div><div class="ph"><div class="top"><div class="av">${AVT(c,ini)}</div><div class="nums"><div><b>Feed</b>cuidado pela<br>Modernize</div></div></div><h4>${esc(c.name)}</h4><div class="bio">${esc(catName[c.cat])}<br>📍 ${esc(c.city)}<br><em>@${esc(c.ig)}</em></div><div class="fb"><span class="f">Seguir</span><span>Mensagem</span></div></div><div class="gr">${imgs.map(f=>`<img src="${T(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div></div></div>`}).join('')})();
+  const h=H(c.id),np=140+h%460,nf=1200+(h>>>3)%17000,ns=180+(h>>>7)%760;
+  return `<div class="phone"><div class="scr"><div class="notch"><i></i></div><div class="ut"><span class="bk">‹</span><b>${esc(c.ig)}</b><span class="mn">···</span></div><div class="ph"><div class="top"><div class="av">${AVT(c,ini)}</div><div class="nums"><div><b>${np}</b>posts</div><div><b>${fmt(nf)}</b>seguidores</div><div><b>${ns}</b>seguindo</div></div></div><h4>${esc(c.name)}</h4><div class="bio"><span class="ct">${esc(catName[c.cat])}</span><br>📍 ${esc(c.city)}<br><em>🔗 Fale com a gente pelo direct</em></div><div class="fb"><span class="f">Seguir</span><span>Mensagem</span><span class="ad">${IC.p}</span></div></div><div class="hl">${HLN.map((n,j)=>`<span><i style="background-image:url('${T(cov[(j*2+1)%cov.length])}')"></i>${n}</span>`).join('')}</div><div class="tabs"><span class="on">${IC.g}</span><span>${IC.r}</span><span>${IC.t}</span></div><div class="gr">${imgs.map(f=>`<img src="${T(f)}" alt="" loading="lazy" decoding="async">`).join('')}</div></div></div>`}).join('')})();
 /* instagram previews */
 (function(){const SVG={h:'<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M22 3 11 14M22 3l-7 18-4-7-7-4z"/></svg>',b:'<svg class="bk" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'};
  const posts=[];D.clients.forEach(c=>c.items.forEach(i=>{if(i.caption)posts.push({c:c.id,f:i.f,cap:i.caption,t:i.t,title:i.title})}));
@@ -624,6 +679,10 @@ chips();grid();
  $('#vchips').innerHTML=vids.length?cats.map(k=>`<button class="chip ${k===vc?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join(''):'';
  $('#vchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;vc=b.dataset.k;$('#vchips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
  render()})();
+/* setas dos trilhos */
+(function(){['#igr','#rail','#vrail'].forEach(sel=>{const r=$(sel);if(!r)return;const w=document.createElement('div');w.className='rwrap';r.parentNode.insertBefore(w,r);w.appendChild(r);
+ const mk=(d,l)=>{const b=document.createElement('button');b.className='rn '+(d<0?'l':'r');b.setAttribute('aria-label',l);b.innerHTML=d<0?'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';b.onclick=()=>{const c=r.firstElementChild;const st=c?c.getBoundingClientRect().width+24:300;r.scrollBy({left:d*st*Math.max(1,Math.floor(r.clientWidth/st)-1||1),behavior:'smooth'})};w.appendChild(b);return b};
+ const L=mk(-1,'Voltar'),R=mk(1,'Avançar');const up=()=>{L.disabled=r.scrollLeft<8;R.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};r.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);new MutationObserver(()=>setTimeout(up,50)).observe(r,{childList:true});setTimeout(up,300)})})();
 /* cloud */
 $('#cloud').innerHTML=['Saúde','Estética','Advocacia','Imobiliárias','Construção','Moda','Alimentação','Eventos','Pilates','Motos e oficinas','Transporte escolar','Fotografia','Agro','Seguros','Recursos humanos','Móveis e decoração','Educação','Odontologia','Contabilidade','Pet shop'].map(s=>`<span>${s}</span>`).join('');
 /* nav + reveal */
