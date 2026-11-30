@@ -457,6 +457,24 @@ footer{background:var(--deep);border-top:1px solid var(--line);font-size:12.5px;
 .final .rb img.m{height:500px;bottom:-40px}
 @media(max-width:900px){.final .rb{height:320px}.final .rb img.m{height:380px}}
 @media(max-width:600px){.sec{padding:60px 0}.head{margin-bottom:28px}.final{padding-top:60px}}
+
+/* estudio: antes e depois */
+.studio{background:radial-gradient(60% 50% at 50% 0%,rgba(245,200,66,.07),transparent 70%),var(--deep)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sc{display:flex;flex-direction:column;gap:14px}
+.sc .fr{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:0 30px 60px rgba(0,0,0,.5);outline:1px solid rgba(255,255,255,.08);outline-offset:-1px;padding:0;border:0;background:#0b1530;display:block;width:100%}
+.sc .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.sc .fr .a{opacity:0}
+.sc .fr.on .a{opacity:1}.sc .fr.on .d{opacity:0}
+.sc .fr:hover .d{transform:scale(1.03)}
+.sc .th{position:absolute;left:14px;bottom:14px;width:30%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:opacity .4s}
+.sc .th img{position:static;width:100%;height:100%;object-fit:cover;opacity:1!important;transform:none!important}
+.sc .fr.on .th{opacity:0}
+.sc .tag{position:absolute;top:14px;left:14px;background:rgba(1,12,38,.72);backdrop-filter:blur(8px);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:99px;border:1px solid var(--line2)}
+.sc .tag i{font-style:normal;color:var(--yellow)}
+.sc .th:after{content:"Foto enviada";position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:10px;font-weight:600;text-align:center;padding:14px 4px 5px}
+.sc p{font-size:13px;color:var(--mute);line-height:1.4;text-align:center}.sc p b{display:block;color:#fff;font-size:15px;font-weight:600}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr);gap:16px}.sc .th{left:10px;bottom:10px;border-radius:9px}.sc .tag{top:10px;left:10px;font-size:10.5px;padding:5px 10px}}
 /* foco visivel */
 a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 @media(max-width:600px){h2.t{max-width:none}.hero h1{max-width:none}.sec{padding:76px 0}.head{margin-bottom:30px}.hstats>div{padding-right:18px;margin-right:18px}}
@@ -466,7 +484,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
 <body>
 <nav id="nav"><div class="wrap in">
   <a href="#topo" aria-label="Modernize Digital"><img src="assets/logo.png" alt="Modernize Digital"></a>
-  <div class="links"><a href="#instagram">Posts</a><a href="#rosto">Imagens</a><a href="#carrosseis">Carrosséis</a><a href="#videos">Vídeos</a><a href="#produtos">Produtos</a><a href="#perfis">Perfis</a></div>
+  <div class="links"><a href="#instagram">Posts</a><a href="#rosto">Imagens</a><a href="#estudio">Estúdio</a><a href="#carrosseis">Carrosséis</a><a href="#videos">Vídeos</a><a href="#produtos">Produtos</a><a href="#perfis">Perfis</a></div>
 </div></nav>
 
 <header class="hero" id="topo">
@@ -520,6 +538,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-off
       </ul>
     </div>
     <div class="fm rv" id="fm"></div>
+  </div>
+</section>
+
+<section class="sec studio" id="estudio">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">Do celular ao estúdio</span><h2 class="t">Você manda a foto. <span class="y">A gente entrega o estúdio.</span></h2><p class="lead">Com algumas fotos simples, tiradas no celular, a gente cria imagens de estúdio fiéis a você ou ao seu produto: o mesmo rosto, o mesmo rótulo, a mesma peça. Toque na foto para ver a original.</p></div></div>
+    <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
 
@@ -679,6 +704,10 @@ chips();grid();
  $('#vchips').innerHTML=vids.length?cats.map(k=>`<button class="chip ${k===vc?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join(''):'';
  $('#vchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;vc=b.dataset.k;$('#vchips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
  render()})();
+/* estudio */
+(function(){const L=[['bonatti','Lando Bonatti Advogados','Retrato de estúdio do advogado'],['brinco','Priscila Grinaldas','O brinco real, na modelo'],['pudim','Pudimana','O pote real, em estúdio'],['tiara','Priscila Grinaldas','O arranjo real, na noiva'],['pente','Priscila Grinaldas','O pente real, na noiva'],['sacola','Pudimana','A embalagem real, no Natal']];
+ $('#sgrid').innerHTML=L.map(([k,n,d])=>`<div class="sc"><button class="fr" aria-label="Ver a foto original de ${esc(n)}"><img class="d" src="img/studio/${k}-depois.webp" alt="${esc(d)}" loading="lazy" decoding="async"><img class="a" src="img/studio/${k}-antes.webp" alt="Foto original enviada por ${esc(n)}" loading="lazy" decoding="async"><span class="tag"><i>●</i> <span class="tx">Estúdio</span></span><span class="th"><img src="img/studio/${k}-antes.webp" alt="" loading="lazy" decoding="async"></span></button><p><b>${esc(n)}</b>${esc(d)}</p></div>`).join('');
+ $('#sgrid').onclick=e=>{const b=e.target.closest('.fr');if(!b)return;const on=b.classList.toggle('on');b.querySelector('.tx').textContent=on?'Foto enviada pelo cliente':'Estúdio'}})();
 /* setas dos trilhos */
 (function(){['#igr','#rail','#vrail'].forEach(sel=>{const r=$(sel);if(!r)return;const w=document.createElement('div');w.className='rwrap';r.parentNode.insertBefore(w,r);w.appendChild(r);
  const mk=(d,l)=>{const b=document.createElement('button');b.className='rn '+(d<0?'l':'r');b.setAttribute('aria-label',l);b.innerHTML=d<0?'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';b.onclick=()=>{const c=r.firstElementChild;const st=c?c.getBoundingClientRect().width+24:300;r.scrollBy({left:d*st*Math.max(1,Math.floor(r.clientWidth/st)-1||1),behavior:'smooth'})};w.appendChild(b);return b};
